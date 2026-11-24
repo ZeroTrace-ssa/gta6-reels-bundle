@@ -7,9 +7,9 @@ window.SSA_CONFIG = {
   checkoutUrl: "",
   posterUrl: "assets/poster.webp",
   videoPreviews: [
-    { title: "Gaming Edit", url: "https://drive.google.com/file/d/10zr0H0KBhECz7TiuA8F3VivZvpy-AkyC/view?usp=sharing", thumbnail: "" },
-    { title: "Cinematic Preview", url: "https://drive.google.com/file/d/1Re2krtfNpf7RkzXQm-gFE23oYiXyQwp0/view?usp=sharing", thumbnail: "" },
-    { title: "Reels Preview", url: "https://drive.google.com/file/d/1jh4PawgXpsUlFEu_ar7anyyo7jAzwzT9/view?usp=sharing", thumbnail: "" }
+    { title: "Gaming Edit", url: "assets/previews/reel-1.mp4", thumbnail: "assets/previews/reel-1.jpg" },
+    { title: "Cinematic Preview", url: "assets/previews/reel-2.mp4", thumbnail: "assets/previews/reel-2.jpg" },
+    { title: "Reels Preview", url: "assets/previews/reel-3.mp4", thumbnail: "assets/previews/reel-3.jpg" }
   ],
   paymentMethods: [],
   supportEmail: "",

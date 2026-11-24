@@ -89,57 +89,42 @@
     } catch { return null; }
   }
   const grid = document.querySelector('#video-grid');
-  let stopActive = null;
   config.videoPreviews.forEach(item => {
     const card = document.createElement('article');
     card.className = 'video-card';
-    const preview = document.createElement('div');
-    preview.className = 'preview-placeholder';
     const source = mediaSource(item.url);
-    const play = document.createElement(source ? 'button' : 'span');
-    play.className = 'play';
-    play.textContent = '▶';
-    const label = document.createElement('span');
-    label.className = 'video-label';
-    label.textContent = item.title;
-    const status = document.createElement('small');
-    status.textContent = source ? 'Play preview' : 'Preview Coming Soon';
-    preview.append(play, label, status);
-    if (item.thumbnail) {
-      const image = document.createElement('img');
-      image.src = item.thumbnail; image.alt = ''; image.loading = 'lazy'; card.append(image);
-    }
-    card.append(preview);
     const slot = document.createElement('div');
     slot.className = 'reel-slot';
     slot.append(card);
-    if (source?.fallback) {
-      const link = document.createElement('a');
-      link.href = source.fallback;
-      link.target = '_blank';
-      link.rel = 'noopener noreferrer';
-      link.textContent = 'Watch on Google Drive ↗';
-      link.setAttribute('aria-label', item.title + ' on Google Drive (opens in a new tab)');
-      slot.append(link);
-    }
     grid.append(slot);
-    if (!source) { play.setAttribute('aria-hidden', 'true'); return; }
-    play.setAttribute('aria-label', 'Play ' + item.title);
-    play.addEventListener('click', () => {
-      stopActive?.();
-      const player = document.createElement(source.embed ? 'iframe' : 'video');
-      player.title = item.title;
-      if (source.embed) { player.allow = 'autoplay; fullscreen; picture-in-picture'; player.allowFullscreen = true; }
-      else { player.controls = true; player.playsInline = true; }
-      player.src = source.url;
-      preview.hidden = true;
-      card.append(player);
-      stopActive = () => { player.remove(); preview.hidden = false; stopActive = null; };
-      if (!source.embed) {
-        player.addEventListener('error', () => { if (player.isConnected) { stopActive(); status.textContent = 'Video unavailable. Try again.'; } });
-        player.play().catch(() => {});
-      }
+    if (!source || source.embed) return;
+    const player = document.createElement('video');
+    player.title = item.title;
+    player.src = source.url;
+    player.poster = item.thumbnail || '';
+    player.autoplay = true;
+    player.muted = true;
+    player.defaultMuted = true;
+    player.loop = true;
+    player.playsInline = true;
+    player.preload = 'metadata';
+    player.setAttribute('muted', '');
+    const sound = document.createElement('button');
+    sound.className = 'sound-toggle';
+    sound.type = 'button';
+    sound.textContent = '🔇';
+    sound.setAttribute('aria-label', 'Turn sound on for ' + item.title);
+    sound.addEventListener('click', () => {
+      player.muted = !player.muted;
+      sound.textContent = player.muted ? '🔇' : '🔊';
+      sound.setAttribute('aria-label', (player.muted ? 'Turn sound on for ' : 'Mute ') + item.title);
+      if (player.paused) player.play().catch(() => {});
     });
+    const label = document.createElement('span');
+    label.className = 'video-title';
+    label.textContent = item.title;
+    card.append(player, sound, label);
+    player.play().catch(() => {});
   });
   document.querySelectorAll('[data-policy]').forEach(button => button.addEventListener('click', () => {
     const terms = button.dataset.policy === 'terms';

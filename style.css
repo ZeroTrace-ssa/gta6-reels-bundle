@@ -93,3 +93,7 @@ h2 {font:800 clamp(28px,3vw,36px)/1.12 var(--display)}
 .reel-slot>a {display:inline-block;padding:12px 4px;color:#dfc9fa;font-size:14px}
 #banner-grid {display:block}
 #banner-grid img {width:100%;max-height:none;height:auto;object-fit:contain}
+.video-card video {position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#090511}
+.sound-toggle {position:absolute;z-index:3;top:10px;right:10px;width:34px;height:34px;padding:0;border:1px solid #ffffff66;border-radius:50%;display:grid;place-items:center;background:#090511b8;color:#fff;font-size:15px;line-height:1;box-shadow:0 4px 14px #0008;backdrop-filter:blur(7px)}
+.sound-toggle:hover {transform:scale(1.06);background:#2a123acc}
+.video-title {position:absolute;z-index:2;left:9px;right:9px;bottom:9px;padding:10px 8px 7px;border-radius:9px;background:linear-gradient(0deg,#08030fe6,transparent);font:700 11px var(--display);text-shadow:0 2px 5px #000}
