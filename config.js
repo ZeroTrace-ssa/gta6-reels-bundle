@@ -3,7 +3,7 @@ window.SSA_CONFIG = {
   brand: "SSA Creator Vault",
   productName: "GTA 6 Viral Reels Mega Bundle",
   price: 99,
-  originalPrice: null,
+  originalPrice: 999,
   checkoutUrl: "https://superprofile.bio/vp/ssa-gta6-viral-reels-bundle",
   posterUrl: "assets/hero-poster.png",
   videoPreviews: [
