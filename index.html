@@ -35,6 +35,13 @@
 #pricing .payment-chips .secure-chip{margin-inline:30%}
 @media(max-width:680px){#pricing{padding:34px 0 55px}#pricing .wrap{width:calc(100% - 30px)}#pricing h2{font-size:clamp(22px,6vw,30px)}#pricing .section-title{margin-bottom:26px}#pricing .offer{padding:29px 20px 30px;border-radius:23px}#pricing .offer h3{font-size:20px;max-width:280px}#pricing .offer li{font-size:12px}#pricing .offer .price{font-size:56px}#pricing .offer .cta{width:100%;font-size:12px;min-height:54px}#pricing .payment-chips{gap:5px}#pricing .payment-chips span{padding:6px;font-size:9px}#pricing .pricing-note{font-size:10px}}
 </style>
+<style>
+#pricing .offer-savings{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px}
+#pricing .offer-savings s{font:700 25px/1 Inter,Arial,sans-serif;color:#a69bab;text-decoration-thickness:2px}
+#pricing #offer-save{font:800 12px/1.2 Orbitron,Arial,sans-serif;color:#45f537;white-space:nowrap}
+#pricing .offer-price{gap:22px;align-items:center}
+@media(max-width:680px){#pricing .offer-savings s{font-size:21px}#pricing #offer-save{font-size:10px}#pricing .offer-price{gap:14px}}
+</style>
 <script src="config.js" defer></script><script src="script.js" defer></script>
 </head>
 <body>
@@ -144,7 +151,7 @@
 </h2>
 </div>
 <div class="offer">
-<span class="offer-pill">🔥   BEST VALUE — MEGA BUNDLE</span><h3>GTA 6 Viral Reels<br>Mega Bundle</h3>
+<span class="offer-pill">🔥   BEST VALUE — SPECIAL OFFER</span><h3>GTA 6 Viral Reels<br>Mega Bundle</h3>
 <ul>
 <li>5,000+ GTA 6 Themed Reels</li>
 <li>Trending Gaming Edit Clips</li>
@@ -156,7 +163,7 @@
 <li>One-Time Payment — No Subscription</li>
 </ul>
 <div class="offer-price">
-<s data-original hidden></s><strong class="price gradient-price" data-price>₹99</strong>
+<div class="offer-savings"><s data-original hidden></s><span id="offer-save" hidden></span></div><strong class="price gradient-price" data-price>₹99</strong>
 </div>
 <button class="cta" data-buy>🔒 UNLOCK THE BUNDLE — <span data-price>₹99</span></button><p class="tiny pricing-note">⚡ Digital Product · Instant Download · One-Time Payment</p>
 <div class="payment-chips">
@@ -207,5 +214,6 @@
 <form method="dialog"><button class="cta">OK</button></form></dialog>
 
 <script>document.addEventListener("DOMContentLoaded",()=>{const img=document.querySelector("#poster");const hero=img.closest(".poster-float");hero.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();hero.click()}});});</script>
+<script>document.addEventListener("DOMContentLoaded",()=>{const s=document.querySelector("#offer-save");const cfg=window.SSA_CONFIG;if(Number(cfg.originalPrice)>Number(cfg.price)){s.textContent="YOU SAVE ₹"+(Number(cfg.originalPrice)-Number(cfg.price)).toLocaleString("en-IN")+"!";s.hidden=false;}});</script>
 </body>
 </html>
