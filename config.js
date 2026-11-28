@@ -1,10 +1,10 @@
 // Public storefront settings. Keep private delivery URLs in SuperProfile.
 window.SSA_CONFIG = {
-  brand: "SSA Creator Vault",
+  brand: "Veda Vault",
   productName: "GTA 6 Viral Reels Mega Bundle",
   price: 99,
   originalPrice: 999,
-  checkoutUrl: "https://superprofile.bio/vp/ssa-gta6-viral-reels-bundle",
+  checkoutUrl: "https://superprofile.bio/vp/veda-gta6-viral-reels-bundle",
   posterUrl: "assets/hero-poster.png",
   videoPreviews: [
     { title: "#Sample Video 01", url: "assets/previews/reel-1.mp4", thumbnail: "assets/previews/reel-1.jpg" },
