@@ -5,7 +5,7 @@ window.SSA_CONFIG = {
   price: 149,
   originalPrice: 999,
   checkoutUrl: "https://superprofile.bio/vp/ssa-vault-1-gta6-viral-reels-bundle",
-  posterUrl: "assets/hero-poster-149.svg",
+  posterUrl: "assets/hero-poster-149.png",
   videoPreviews: [
     { title: "#Sample Video 01", url: "assets/previews/reel-1.mp4", thumbnail: "assets/previews/reel-1.jpg" },
     { title: "#Sample Video 02", url: "assets/previews/reel-2.mp4", thumbnail: "assets/previews/reel-2.jpg" },
