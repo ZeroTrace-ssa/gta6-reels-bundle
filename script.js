@@ -100,14 +100,16 @@
     if (!source || source.embed) return;
     const player = document.createElement('video');
     player.title = item.title;
-    player.src = source.url;
-    player.poster = item.thumbnail || '';
-    player.autoplay = true;
+    // Defer video and thumbnail requests until a preview enters the viewport.
+    const loadPreview = () => {
+      if (!player.hasAttribute('src')) player.src = source.url;
+      if (item.thumbnail && !player.hasAttribute('poster')) player.poster = item.thumbnail;
+    };
     player.muted = true;
     player.defaultMuted = true;
     player.loop = true;
     player.playsInline = true;
-    player.preload = 'metadata';
+    player.preload = 'none';
     player.setAttribute('muted', '');
     const sound = document.createElement('button');
     sound.className = 'sound-toggle';
@@ -115,6 +117,7 @@
     sound.textContent = '🔇';
     sound.setAttribute('aria-label', 'Turn sound on for ' + item.title);
     sound.addEventListener('click', () => {
+      loadPreview();
       player.muted = !player.muted;
       sound.textContent = player.muted ? '🔇' : '🔊';
       sound.setAttribute('aria-label', (player.muted ? 'Turn sound on for ' : 'Mute ') + item.title);
@@ -124,7 +127,23 @@
     label.className = 'video-title';
     label.textContent = item.title;
     card.append(player, sound, label);
-    player.play().catch(() => {});
+    if ('IntersectionObserver' in window) {
+      const observer = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            loadPreview();
+            player.play().catch(() => {});
+          } else {
+            player.pause();
+          }
+        });
+      }, { threshold: 0.25 });
+      observer.observe(card);
+    } else {
+      player.controls = true;
+      card.addEventListener('pointerdown', loadPreview, { once: true });
+      card.addEventListener('focusin', loadPreview, { once: true });
+    }
   });
   document.querySelectorAll('[data-policy]').forEach(button => button.addEventListener('click', () => {
     const terms = button.dataset.policy === 'terms';
