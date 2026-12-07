@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://jashwanth-reddy-portfolio-tan.vercel.app/sitemap.xml
