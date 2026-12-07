@@ -1,0 +1,11 @@
+{
+  "name": "jashwanth-portfolio",
+  "private": true,
+  "version": "1.0.0",
+  "scripts": {
+    "build": "node optimize-portrait.cjs"
+  },
+  "dependencies": {
+    "sharp": "0.34.5"
+  }
+}
