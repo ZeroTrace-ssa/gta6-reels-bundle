@@ -24,6 +24,9 @@ async function main() {
     fs.writeFileSync(path.join(out,'portrait-'+width+'.webp'),image);
     console.log('portrait-'+width+'.webp: '+image.length+' bytes');
   }
+  if (fs.existsSync(path.join(__dirname,'icon.svg'))) {
+    for (const width of [192,512]) await sharp(path.join(__dirname,'icon.svg')).resize(width,width).png().toFile(path.join(out,'icon-'+width+'.png'));
+  }
   // Move small inline WebP images to cacheable files; identical avatars share one asset.
   const htmlFile = path.join(out,'index.html');
   let html = fs.readFileSync(htmlFile,'utf8');
